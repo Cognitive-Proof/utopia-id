@@ -20,7 +20,7 @@
     "test": "node --import tsx --test --test-concurrency=4 'test/*.test.ts'"
   },
   "dependencies": {
-    "@utopia/didcomm-kit": "file:../utopia-didcomm-kit",
+    "@cognitive-proof/didcomm-kit": "0.2.0",
     "express": "5.3.0",
     "mongodb": "7.10.1",
     "next": "16.5.3",
@@ -31,6 +31,7 @@
     "tsx": "^4.20.0"
   },
   "devDependencies": {
+    "@cognitive-proof/didcomm-test-wallet": "0.2.0",
     "@types/express": "^5.0.0",
     "@types/node": "^22.19.0",
     "@types/oidc-provider": "9.16.1",

@@ -1,4 +1,4 @@
-// The REAL DIDComm kit, its headless wallet and the REAL verifier, from the sibling folders. Not real: the Citizenship
+// The REAL DIDComm kit, its headless wallet and the REAL verifier, from the sibling folder. Not real: the Citizenship
 // Office is a small stand-in made with the kit, its certificate comes from a throwaway CA, the citizenship registry
 // (TRQP) always says yes, and the published hosts are mapped to this machine. The card's context and shape are the
 // Office's own files (utopia-citizenship/vocab).
@@ -19,7 +19,7 @@ import { Browser, client, CLIENTS, dropDatabase, exampleClient, MONGO, secret, t
 
 const VERIFIER_DIR = path.resolve(process.env.VERIFIER_DIR ?? ['../credential-verifying-service-v2', '../credential-verifying-service'].find((d) => existsSync(`${d}/src/presentation.ts`)) ?? 'none')
 const missing = [
-  !existsSync('node_modules/@utopia/didcomm-kit/dist/wallet.js') && 'the DIDComm kit is not built (npm install in ../utopia-didcomm-kit)',
+  !existsSync('node_modules/@cognitive-proof/didcomm-test-wallet') && 'the test wallet is not installed',
   !existsSync(`${VERIFIER_DIR}/node_modules`) && 'the verifier is not installed',
 ].filter(Boolean)
 
@@ -48,8 +48,8 @@ describe('with the real kit and verifier', { skip: missing.length ? missing.join
   before(async () => {
     await dropDatabase(OFFICE_DB)
     await dropDatabase(APP_DB)
-    kit = await import('@utopia/didcomm-kit' as string)
-    kitWallet = await import('@utopia/didcomm-kit/wallet' as string)
+    kit = await import('@cognitive-proof/didcomm-kit' as string)
+    kitWallet = await import('@cognitive-proof/didcomm-test-wallet' as string)
     const pki = await import(`${VERIFIER_DIR}/scripts/pki.ts`)
     const { loadConfig } = await import(`${VERIFIER_DIR}/src/config.ts`)
     const { CredentialVerifier } = await import(`${VERIFIER_DIR}/src/pipeline.ts`)

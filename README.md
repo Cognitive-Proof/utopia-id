@@ -53,7 +53,8 @@ two apps on one host would share a subject.
 
 ## Run it
 
-Needs Node 22+, Docker for MongoDB, and the DIDComm kit beside this folder (`../utopia-didcomm-kit`, with `npm install` done).
+Needs Node 22+ and Docker for MongoDB. `NODE_AUTH_TOKEN` must hold a GitHub token (classic) with `read:packages` when you run `npm install`: the DIDComm kit is a
+private package on GitHub Packages ([.npmrc](.npmrc)).
 
 ```bash
 npm install
@@ -124,14 +125,14 @@ npm test            # needs npm run db, and Chromium (npx playwright install chr
 ```
 
 - `test/oidc.test.ts`, `test/logins.test.ts`, `test/browser.test.ts`: with the **fakes**.
-- `test/real.test.ts`: the **real** kit, headless wallet and verifier, from `../utopia-didcomm-kit` and
+- `test/real.test.ts`: the **real** kit and headless wallet, and the real verifier from
   `../credential-verifying-service-v2` (or `VERIFIER_DIR`). The Citizenship Office, its certificate authority and the
-  registry's answer are stand-ins. Skipped, saying so, when those folders aren't there.
+  registry's answer are stand-ins. Skipped, saying so, when that folder isn't there.
 
 ## Docker
 
-The kit is a sibling folder, so it is a second build context:
+The kit is a private package, so the build needs the token, as a secret that stays out of the image:
 
 ```bash
-docker build --build-context kit=../utopia-didcomm-kit -t utopia-id .
+docker build --secret id=NODE_AUTH_TOKEN,env=NODE_AUTH_TOKEN -t utopia-id .
 ```

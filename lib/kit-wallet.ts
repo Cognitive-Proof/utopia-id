@@ -1,8 +1,8 @@
-// The real wallet connection: DIDComm v2 with @utopia/didcomm-kit. The kit keeps each request in MongoDB and reports
+// The real wallet connection: DIDComm v2 with @cognitive-proof/didcomm-kit. The kit keeps each request in MongoDB and reports
 // the answer to the handler registered here at startup, so an answer that arrives after a restart still counts.
 import { readFileSync } from 'node:fs'
 
-import { createAgent } from '@utopia/didcomm-kit'
+import { createAgent } from '@cognitive-proof/didcomm-kit'
 import type { Express } from 'express'
 import type { Db } from 'mongodb'
 
@@ -33,6 +33,8 @@ export async function kitWallet({
     publicUrl,
     db,
     walletKey,
+    // Until the wallets in use know the names of didcomm-kit 0.2
+    formatNames: 'utopia',
     label: 'Utopia ID',
     contexts: { [context]: JSON.parse(readFileSync('config/contexts/CitizenCard-v1.jsonld', 'utf8')) },
     onResult: {
