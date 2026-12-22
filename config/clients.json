@@ -1,0 +1,10 @@
+{
+  "clients": [
+    {
+      "id": "utopia-hospital",
+      "name": "Utopia Hospital",
+      "redirectUris": ["https://hospital.utopia-world.dev/api/auth/callback/utopia-id"],
+      "scopes": ["openid", "profile", "citizen_number"]
+    }
+  ]
+}

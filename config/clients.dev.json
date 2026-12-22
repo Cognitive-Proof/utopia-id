@@ -1,0 +1,10 @@
+{
+  "clients": [
+    {
+      "id": "example-app",
+      "name": "Example App",
+      "redirectUris": ["http://localhost:4112/api/auth/callback/utopia-id"],
+      "scopes": ["openid", "profile", "citizen_number"]
+    }
+  ]
+}

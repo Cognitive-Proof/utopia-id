@@ -1,0 +1,43 @@
+{
+  "name": "utopia-id",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Utopia ID: an OpenID Connect provider whose only login is presenting a Citizen Card from a wallet",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "tsx scripts/setup-dev.ts",
+    "keys": "tsx scripts/keys.ts",
+    "db": "docker compose up -d mongo",
+    "dev": "NODE_ENV=development tsx --env-file-if-exists=.env server.ts",
+    "dev:fakes": "NODE_ENV=development UTOPIA_ID_FAKES=yes tsx --env-file-if-exists=.env server.ts",
+    "build": "next build",
+    "start": "NODE_ENV=production tsx --env-file-if-exists=.env server.ts",
+    "typecheck": "tsc --noEmit",
+    "build:all": "npm run build & a=$!; npm --prefix examples/better-auth-client run build & b=$!; wait $a && wait $b",
+    "test": "node --import tsx --test --test-concurrency=4 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "mongodb": "7.10.1",
+    "next": "16.5.3",
+    "oidc-provider": "9.16.2",
+    "qrcode": "1.5.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.19.0",
+    "@types/oidc-provider": "9.16.1",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "jose": "^6.2.0",
+    "playwright": "1.63.0",
+    "typescript": "^5.9.0"
+  }
+}

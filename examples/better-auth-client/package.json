@@ -1,0 +1,24 @@
+{
+  "name": "utopia-id-example-app",
+  "private": true,
+  "description": "The smallest Next.js + Better Auth app that signs in with Utopia ID",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "next dev --port 4112",
+    "build": "next build",
+    "start": "next start --port 4112"
+  },
+  "dependencies": {
+    "better-auth": "1.7.31",
+    "mongodb": "7.10.1",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}

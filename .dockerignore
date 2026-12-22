@@ -1,0 +1,11 @@
+.git
+node_modules
+**/node_modules
+.next
+**/.next
+.env
+**/.env
+.secrets
+examples
+# The fake wallet and verifier are never in the image
+test

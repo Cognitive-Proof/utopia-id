@@ -1,0 +1,10 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+# Development secrets, made by `npm run setup`
+.env
+.env.local
+.secrets/
+.DS_Store
+test-results

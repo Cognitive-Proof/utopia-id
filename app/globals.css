@@ -1,0 +1,175 @@
+:root {
+  --blue: #12355b;
+  --blue-2: #1d5c96;
+  --gold: #e0b84c;
+  --ink: #17202a;
+  --muted: #5b6772;
+  --line: #d9e0e7;
+  --bg: #f4f7fa;
+  --danger: #b42318;
+  --ok: #157347;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  background: var(--blue);
+  border-bottom: 3px solid var(--gold);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--blue);
+  background: var(--gold);
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+footer {
+  padding: 0 16px 32px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.card {
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 28px 0 8px;
+  font-size: 1rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.status {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--blue-2);
+  background: #eaf2f9;
+  font-weight: 600;
+}
+
+.status.verified,
+.status.completed {
+  border-color: var(--ok);
+  background: #e8f5ee;
+}
+
+.status.refused,
+.status.declined,
+.status.expired {
+  border-color: var(--danger);
+  background: #fdf0ee;
+}
+
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.ask img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.ask > div {
+  flex: 1 1 240px;
+}
+
+.ask p {
+  margin: 0 0 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button,
+.quiet {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  color: #fff;
+  background: var(--blue);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quiet {
+  color: var(--blue);
+  background: #fff;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  color: var(--blue-2);
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ask p.code-label {
+  margin: 16px 0 0;
+}
+
+.ask p.code {
+  margin: 0 0 8px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
