@@ -35,7 +35,12 @@ let verifier: Verifier
 let openWallet: (handlers: WalletHandlers) => Promise<Wallet>
 if (config.fakes) {
   console.warn('*** UTOPIA_ID_FAKES: the wallet and the verifier are FAKE. Anyone can sign in as anyone. ***')
-  const fakes = await import('./test/fakes')
+  // Named at run time: the image is built without this folder
+  const folder: string = './test/fakes/index.ts'
+  const fakes = (await import(folder)) as {
+    fakeVerifier(): Verifier
+    fakeWallet(options: { app: typeof app; db: typeof db; publicUrl: string; handlers: WalletHandlers }): Promise<Wallet>
+  }
   verifier = fakes.fakeVerifier()
   openWallet = (handlers) => fakes.fakeWallet({ app, db, publicUrl: config.publicUrl, handlers })
 } else {
