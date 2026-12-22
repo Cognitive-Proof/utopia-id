@@ -23,5 +23,7 @@ export interface Wallet {
   }>
   /** Whether a wallet has taken this invitation: the kit keeps that in the database but doesn't announce it */
   isConnected(id: string): Promise<boolean>
+  /** Deletes what is kept about requests made before this time: who answered, and the connection to their wallet */
+  forgetBefore?(time: Date): Promise<void>
   close?(): Promise<void>
 }

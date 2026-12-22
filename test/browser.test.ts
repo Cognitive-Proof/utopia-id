@@ -1,12 +1,12 @@
 // The example app (Next.js + Better Auth) and Utopia ID in Chromium, with the FAKE wallet and verifier.
 // Needs `npm run build:all` first.
 import assert from 'node:assert/strict'
-import { spawn, type ChildProcess } from 'node:child_process'
+import type { ChildProcess } from 'node:child_process'
 import { after, before, test } from 'node:test'
 
 import { type Browser as Chromium, chromium, type Page } from 'playwright'
 
-import { dropDatabase, MONGO, respond, secret, type Service, startService } from './helpers'
+import { dropDatabase, exampleClient, respond, type Service, startExample, startService } from './helpers'
 
 const APP = 'http://localhost:4173'
 const APP_DB = 'utopia_id_test_example'
@@ -19,25 +19,9 @@ before(async () => {
   await dropDatabase(APP_DB)
   service = await startService({
     port: 4172,
-    clients: [
-      { id: 'example-app', name: 'Example App', redirectUris: [`${APP}/api/auth/callback/utopia-id`], scopes: ['openid', 'profile', 'citizen_number'] },
-    ],
+    clients: [exampleClient(4173)],
   })
-  app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--port', '4173'], {
-    cwd: 'examples/better-auth-client',
-    stdio: 'inherit',
-    env: {
-      ...process.env,
-      NODE_ENV: 'production',
-      PUBLIC_URL: APP,
-      MONGODB_URI: `${MONGO}/${APP_DB}`,
-      BETTER_AUTH_SECRET: secret(),
-      UTOPIA_ID_URL: service.url,
-      UTOPIA_ID_CLIENT_ID: 'example-app',
-      UTOPIA_ID_CLIENT_SECRET: service.secretOf('example-app'),
-    },
-  })
-  for (let i = 0; i < 100 && !(await fetch(APP).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200))
+  app = await startExample({ port: 4173, dbName: APP_DB, service })
   chrome = await chromium.launch()
 })
 

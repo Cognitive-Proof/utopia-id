@@ -191,3 +191,31 @@ export const respond = async (invitationUrl: string, body: object) => {
   const response = await fetch(invitationUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
   if (!response.ok) throw new Error(`fake wallet: ${response.status}`)
 }
+
+export const exampleClient = (port: number) => ({
+  id: 'example-app',
+  name: 'Example App',
+  redirectUris: [`http://localhost:${port}/api/auth/callback/utopia-id`],
+  scopes: ['openid', 'profile', 'citizen_number'],
+})
+
+/** examples/better-auth-client, built, signing in with this service */
+export async function startExample({ port, dbName, service }: { port: number; dbName: string; service: Service }): Promise<ChildProcess> {
+  const url = `http://localhost:${port}`
+  const app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--port', String(port)], {
+    cwd: 'examples/better-auth-client',
+    stdio: ['ignore', 'ignore', 'inherit'],
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      PUBLIC_URL: url,
+      MONGODB_URI: `${MONGO}/${dbName}`,
+      BETTER_AUTH_SECRET: secret(),
+      UTOPIA_ID_URL: service.url,
+      UTOPIA_ID_CLIENT_ID: 'example-app',
+      UTOPIA_ID_CLIENT_SECRET: service.secretOf('example-app'),
+    },
+  })
+  for (let i = 0; i < 100 && !(await fetch(url).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200))
+  return app
+}

@@ -41,7 +41,7 @@ if (config.fakes) {
 } else {
   const { kitWallet } = await import('./lib/kit-wallet')
   verifier = httpVerifier(config.verifierUrl!)
-  openWallet = (handlers) => kitWallet({ app, db, publicUrl: config.publicUrl, walletKey: config.walletKey!, handlers })
+  openWallet = (handlers) => kitWallet({ app, db, publicUrl: config.publicUrl, walletKey: config.walletKey!, citizenCardType: config.citizenCardType, handlers })
 }
 
 const appName = (clientId: string) => config.clients.find((client) => client.id === clientId)?.name ?? clientId
@@ -64,7 +64,7 @@ let swept = 0
 const sweep = () => {
   if (Date.now() - swept < 60_000) return
   swept = Date.now()
-  Promise.all([logins.sweep(), store.sweep()]).catch((error) => console.error('sweep failed:', error.message))
+  Promise.all([logins.sweep(), store.sweep(), wallet.forgetBefore?.(new Date(Date.now() - 3600_000))]).catch((error) => console.error('sweep failed:', error.message))
 }
 sweep()
 setInterval(sweep, 60_000).unref()
