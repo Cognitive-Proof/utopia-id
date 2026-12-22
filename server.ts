@@ -111,7 +111,8 @@ async function view(login: Login) {
       ? {
           matchingCode: login.matchingCode,
           invitationUrl: login.invitationUrl,
-          qr: await QRCode.toDataURL(login.invitationUrl!, { margin: 1, errorCorrectionLevel: 'L', width: 560 }),
+          // An invitation is long, so the code is dense: SVG stays sharp at any size
+          qr: `data:image/svg+xml,${encodeURIComponent(await QRCode.toString(login.invitationUrl!, { type: 'svg', margin: 2, errorCorrectionLevel: 'L' }))}`,
           expiresAt: login.expiresAt,
         }
       : {}),

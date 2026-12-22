@@ -123,7 +123,7 @@ export function LoginPanel({ uid }: { uid: string }) {
       {open && (
         <>
           <div className="ask">
-            <img src={view.qr} alt="QR code to open in your wallet" width={280} height={280} />
+            <img src={view.qr} alt="QR code to open in your wallet" width={400} height={400} />
             <div>
               <p>Scan this with your wallet, or open it on this device:</p>
               <p className="actions">
