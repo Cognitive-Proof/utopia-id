@@ -5,6 +5,12 @@
       "name": "Utopia Hospital",
       "redirectUris": ["https://hospital.utopia-world.dev/api/auth/callback/utopia-id"],
       "scopes": ["openid", "profile", "citizen_number"]
+    },
+    {
+      "id": "utopia-film-registry",
+      "name": "Utopia Film Registry",
+      "redirectUris": ["https://film-registry.utopia-world.dev/api/auth/callback/utopia-id"],
+      "scopes": ["openid", "profile"]
     }
   ]
 }
