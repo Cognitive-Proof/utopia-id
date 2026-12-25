@@ -11,6 +11,12 @@
       "name": "Utopia Film Registry",
       "redirectUris": ["https://film-registry.utopia-world.dev/api/auth/callback/utopia-id"],
       "scopes": ["openid", "profile"]
+    },
+    {
+      "id": "utopia-delegate",
+      "name": "Utopia Delegation Service",
+      "redirectUris": ["https://delegate.utopia-world.dev/callback"],
+      "scopes": ["openid", "profile"]
     }
   ]
 }
