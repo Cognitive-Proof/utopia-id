@@ -1,5 +1,6 @@
 {
   "name": "utopia-id",
+  "license": "Apache-2.0",
   "private": true,
   "version": "0.1.0",
   "description": "Utopia ID: an OpenID Connect provider whose only login is presenting a Citizen Card from a wallet",
