@@ -17,6 +17,12 @@
       "name": "Utopia Delegation Service",
       "redirectUris": ["https://delegate.utopia-world.dev/callback"],
       "scopes": ["openid", "profile"]
+    },
+    {
+      "id": "utopia-no-ai",
+      "name": "Utopia No-AI Registry",
+      "redirectUris": ["https://no-ai.utopia-world.dev/api/auth/callback/utopia-id"],
+      "scopes": ["openid", "profile"]
     }
   ]
 }
